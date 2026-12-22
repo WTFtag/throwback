@@ -36,14 +36,14 @@ const S = { view: 'feed', session: null, me: null, profile: null, circle: { max_
 const isOwner = () => S.me && S.circle.owner === S.me;
 const nameOf = id => S.users[id] || 'friend';
 
-/* ---------- season: open March 1 to August 31 ---------- */
-const inSeason = (d = new Date()) => d.getMonth() >= 2 && d.getMonth() <= 7;
+/* ---------- season: open April 1 to August 31 ---------- */
+const inSeason = (d = new Date()) => d.getMonth() >= 3 && d.getMonth() <= 7;
 function season() {
   const now = new Date(), open = inSeason(now);
   $('#closed').classList.toggle('on', !open && !S.peek && !!S.profile);
   $('#peek').hidden = !isOwner();
-  if (!open) { const y = now.getMonth() > 7 ? now.getFullYear() + 1 : now.getFullYear(), n = Math.round((new Date(y, 2, 1) - new Date(now.getFullYear(), now.getMonth(), now.getDate())) / 864e5);
-    $('#cdays').textContent = n; $('#cwhen').textContent = (n === 1 ? 'day' : 'days') + ' until it opens again on March 1, ' + y; }
+  if (!open) { const y = now.getMonth() > 7 ? now.getFullYear() + 1 : now.getFullYear(), n = Math.round((new Date(y, 3, 1) - new Date(now.getFullYear(), now.getMonth(), now.getDate())) / 864e5);
+    $('#cdays').textContent = n; $('#cwhen').textContent = (n === 1 ? 'day' : 'days') + ' until it opens again on April 1, ' + y; }
 }
 $('#peek').onclick = () => { S.peek = true; season(); toast('Owner preview. Others still see the closed screen.'); };
 setInterval(season, 60000);
@@ -218,7 +218,7 @@ async function share() {
     const { error } = await sb.from('posts').insert({ image_path: path, caption: ($('#cap').value || '').slice(0, 500) });
     if (error) { sb.storage.from('photos').remove([path]); throw error; }
     S.draft = null; toast('Shared!'); go('feed'); loadAll();
-  } catch (e) { console.error(e); toast(/row-level/.test(e?.message || '') && !inSeason() ? 'Posting opens on March 1.' : "Couldn't share the photo. Try again."); b.disabled = false; b.textContent = 'Share'; }
+  } catch (e) { console.error(e); toast(/row-level/.test(e?.message || '') && !inSeason() ? 'Posting opens on April 1.' : "Couldn't share the photo. Try again."); b.disabled = false; b.textContent = 'Share'; }
 }
 
 /* ---------- events ---------- */

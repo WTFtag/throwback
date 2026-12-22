@@ -1,7 +1,7 @@
 {
   "name": "Throwback",
   "short_name": "Throwback",
-  "description": "A private 2016-style photo circle. Open March to August.",
+  "description": "A private 2016-style photo circle. Open April to August.",
   "start_url": "/",
   "scope": "/",
   "display": "standalone",

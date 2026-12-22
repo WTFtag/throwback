@@ -122,7 +122,7 @@ nav{padding-bottom:env(safe-area-inset-bottom);height:calc(52px + env(safe-area-
 body.nav-classic nav{height:calc(52px + env(safe-area-inset-bottom));padding-bottom:env(safe-area-inset-bottom)}
 main{padding-bottom:calc(72px + env(safe-area-inset-bottom))}
 .btn.ghost{background:rgba(255,255,255,.18);border:1px solid rgba(255,255,255,.6);margin-top:22px}
-.auth{padding:28px 22px;display:grid;gap:12px;background:#fff;min-height:calc(100vh - 52px)}
+.auth{padding:28px 22px;display:grid;gap:12px;align-content:start;background:#fff;min-height:calc(100vh - 52px)}
 .auth h2{font:800 40px/1 "Baloo 2",Roboto,sans-serif;color:var(--sky);margin:10px 0 0;text-align:center}
 .auth p{margin:0;color:#666;text-align:center}
 .auth input,.sheet input,.sheet textarea,.pl-form input{width:100%;font:16px Roboto,sans-serif;padding:12px;border:1px solid #d6e4ee;border-radius:10px;background:#fafcfe}
@@ -153,3 +153,5 @@ main{padding-bottom:calc(72px + env(safe-area-inset-bottom))}
 .pl .song span{color:var(--mute);font-size:13px}
 .pl a.play{width:44px;height:44px;border-radius:50%;display:grid;place-items:center;background:#e2f2fc;color:var(--sky);text-decoration:none}
 .pl .rm{width:44px;height:44px;display:grid;place-items:center;color:#aaa}
+
+nav[hidden],.side button[hidden]{display:none!important}

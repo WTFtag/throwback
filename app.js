@@ -1,7 +1,6 @@
-import { createClient } from 'https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.119.2/+esm';
 import { APP_NAME, NAV_STYLE, SUPABASE_URL, SUPABASE_KEY, LIMITS } from './config.js';
 
-const sb = createClient(SUPABASE_URL, SUPABASE_KEY);
+const sb = window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
 const $ = s => document.querySelector(s);
 const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 const COLORS = ['#e1306c', '#3897f0', '#f77737', '#5851db', '#2ba84a', '#c13584', '#fd1d1d', '#405de6'];

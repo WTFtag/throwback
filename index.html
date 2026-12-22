@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Throwback</title>
+<meta name="description" content="A private 2016-style photo app for a circle of friends. Open March to August.">
+<meta name="theme-color" content="#5fb4e8">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="Throwback">
+<link rel="manifest" href="/manifest.webmanifest">
+<link rel="icon" href="/icons/favicon.png">
+<link rel="apple-touch-icon" href="/icons/apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@800&family=Roboto:wght@400;500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/style.css">
+</head>
+<body class="nav-classic">
+<div class="phone">
+<header>
+  <button class="back" id="back" aria-label="Back"><svg class="i" viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></button>
+  <h1 id="ttl">throwback</h1>
+  <div class="side"><button id="toPlaylist" aria-label="Shared playlist"><svg class="i" viewBox="0 0 24 24"><path d="M9 18V5l11-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="17" cy="16" r="3"/></svg></button></div>
+</header>
+<main id="view"><p class="note">Loading…</p></main>
+<nav id="nav" hidden>
+  <button data-v="feed" class="on" aria-label="Feed"><svg class="i" viewBox="0 0 24 24"><path d="M3 11l9-7 9 7v9h-6v-6H9v6H3z"/></svg><span class="lb">Feed</span></button>
+  <button data-v="explore" aria-label="Search"><svg class="i" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M16 16l5 5"/></svg><span class="lb">Search</span></button>
+  <button data-v="camera" class="cam" aria-label="New photo"><svg class="i" viewBox="0 0 24 24"><rect x="3" y="7" width="18" height="13" rx="3"/><path d="M8.5 7l1.2-2.5h4.6L15.5 7"/><circle cx="12" cy="13.5" r="3.6"/></svg></button>
+  <button data-v="activity" aria-label="Likes"><svg class="i hh" viewBox="0 0 26 24"><path d="M13.2 21.5C8 17.6 2.6 13.4 2.3 8.6 2 5.1 4.6 2.4 7.6 2.6c2.4.1 4 1.9 5.3 4.1 1.1-2.4 3-4.5 5.6-4.4 3.2.1 5.4 3 4.9 6.3-.7 4.6-5.5 8.6-10.2 12.9"/></svg><span class="lb">Likes</span></button>
+  <button data-v="profile" aria-label="Me"><svg class="i" viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21c1-5 15-5 16 0"/></svg><span class="lb">Me</span></button>
+</nav>
+</div>
+
+<div class="closed" id="closed" role="dialog" aria-labelledby="ctl"><div>
+<h2 id="ctl">throwback</h2><p>The summer of 2016 is on a break.</p>
+<div class="big" id="cdays">–</div><p id="cwhen">days until it opens again on March 1</p>
+<p style="opacity:.85;margin-top:14px">Open every year from March 1 to August 31.</p>
+<button class="btn ghost" id="peek" hidden>Owner preview</button></div></div>
+
+<div class="sheet" id="sheet" hidden><div class="sheet-in" id="sheetIn"></div></div>
+<div class="toast" id="toast" role="status"></div>
+<input type="file" id="file" accept="image/*" hidden>
+<input type="file" id="snap" accept="image/*" capture="environment" hidden>
+<script type="module" src="/app.js"></script>
+</body>
+</html>
